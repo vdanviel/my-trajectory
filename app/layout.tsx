@@ -11,13 +11,9 @@ export const metadata = {
   title: "Minha trajetória",
 };
 
-export default function RootLayout({ children, searchParams }: { children: React.ReactNode; searchParams: { [key: string]: string | string[] | undefined } }) {
-  const rawLang = searchParams?.language;
-  const lang = Array.isArray(rawLang) ? rawLang[0] : rawLang;
-  const htmlLang = lang === 'en' ? 'en' : 'pt';
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={htmlLang}>
+    <html lang="pt">
       <body 
         className={`${inter.className} min-h-screen antialiased transition-colors duration-300`}
         style={{

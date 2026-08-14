@@ -13,7 +13,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 function LanguageValuesWrapper({ children }: { children: React.ReactNode }) {
   const searchParams = useSearchParams();
   const languageParam = searchParams.get('language');
-  const lang = languageParam === 'en' ? 'en' : 'pt';
+  const lang: 'pt' | 'en' = languageParam === 'en' ? 'en' : 'pt';
 
   const translations = useMemo(() => ({
     pt: {
@@ -48,7 +48,7 @@ function LanguageValuesWrapper({ children }: { children: React.ReactNode }) {
     }
   }), []);
 
-  const value = useMemo(() => ({
+  const value: LanguageContextType = useMemo(() => ({
     lang,
     strings: translations[lang]
   }), [lang, translations]);
