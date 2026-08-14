@@ -3,10 +3,12 @@
 import React from 'react';
 import Image from 'next/image';
 import { useTheme } from '@/component/ThemeContext';
+import { useLanguage } from '@/component/LanguageContext';
 
 const Introduction = () => {
 
   const {fontColor} = useTheme();
+  const { strings } = useLanguage();
 
   return (
     <div className="relative flex flex-col items-center justify-center w-full overflow-hidden text-center z-10 mt-5">
@@ -28,13 +30,13 @@ const Introduction = () => {
           className="text-6xl font-extrabold text-transparent bg-clip-text pb-8"
           style={{backgroundColor: fontColor}}
         >
-          Minha trajetória!
+          {strings.title}
         </h2>
 
         <p
           className="text-xl leading-relaxed mx-8"
         >
-          Bem-vindo à minha timeline! Este espaço é uma jornada visual pela minha história de vida. Aqui deixo os momentos marcantes, os desafios que enfrentei, as lições que aprendi e, acima de tudo, como superei cada obstáculo para chegar até aqui.
+          {strings.introParagraph}
         </p>
       </div>
 
