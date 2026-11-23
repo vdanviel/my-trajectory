@@ -53,6 +53,14 @@ export default function Home() {
         avatar={"/phases/interning.png"}
         />
 
+        <HistoryLine text={strings.line_maturation}/>
+
+        <HistoryCard
+        subtitle={strings.currently_subtitle}
+        text={strings.card_currently_text}
+        avatar={"/phases/currently.png"}
+        />
+
         <HistoryLine text={strings.line_now}/>
 
         <div className="flex flex-col items-center justify-center">
